@@ -1,0 +1,27 @@
+#include<iostream>
+using namespace std;
+
+void naiveSearch(char txt[], char pat[], int n, int m) {
+    // Try matching pattern from every possible starting index.
+    for(int i = 0; i <= n - m; i++) {
+        int j = 0;
+        while(j < m && txt[i+j] == pat[j]) {
+            j++;
+        }
+        if(j == m) {
+            // Full pattern matched.
+            cout << "Pattern Found at Index " << i << endl;
+        }
+    }
+}
+
+int main() {
+    char txt[] = {'A','B','A','B','D','A','B','A','C','D','A','B','A','B','C','A','B','A','B'};
+    char pat[] = {'A','B','A','B','C','A','B','A','B'};
+
+    int n = sizeof(txt)/sizeof(txt[0]);
+    int m = sizeof(pat)/sizeof(pat[0]);
+
+    naiveSearch(txt, pat, n, m);
+    return 0;
+}

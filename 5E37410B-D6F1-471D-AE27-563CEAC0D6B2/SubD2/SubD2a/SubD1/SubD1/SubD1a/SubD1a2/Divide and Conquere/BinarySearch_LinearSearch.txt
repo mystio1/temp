@@ -1,0 +1,90 @@
+#include<iostream>
+#include<ctime>
+using namespace std;
+/*
+    1. Design and implement a normal & recursive Binary search algorithm using the Divide and Conquer method for a given input.
+    Determine the time required to search an element for a large value of n. Compare the time taken by Binary Search with the time taken by linear search.
+*/ 
+
+int linearSearch(int arr[], int n, int target){
+    // Check every element one by one until target is found.
+    for(int i=0; i<n; i++){
+        if(arr[i] == target){
+            return i;
+        }
+    }
+    return -1;
+}
+
+int binarySearch(int arr[], int n, int target){
+    int start = 0;
+    int end = n-1;
+
+    // Binary search works only on a sorted array.
+    while(start<=end){
+        int mid = start + (end-start)/2;
+
+        if(arr[mid] < target){
+            start = mid+1;
+        } else if (arr[mid] > target){
+            end = mid-1;
+        } else return mid;
+    }
+    return -1;
+}
+
+int recursiveBinarySearch(int arr[], int target, int start, int end){
+    // If search range becomes invalid, target is not present.
+    if(end < start){
+        return -1;
+    }
+
+    int mid = start + (end-start)/2;
+
+    if(arr[mid]==target) return mid;
+    else if(arr[mid] > target) {
+        // Target can only be in the left half.
+        return recursiveBinarySearch(arr, target, start, mid-1);
+    } else return recursiveBinarySearch(arr, target, mid+1, end); // Search right half.
+}
+
+int main(){
+    int arr[] = {12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30};
+    int n = sizeof(arr)/sizeof(arr[0]);
+
+    clock_t start, end;
+    double timeTaken;
+
+    int target = 17;
+    // Linear Search Timing 
+    start = clock();
+    int ls = linearSearch(arr,n, target);
+    end = clock();
+    timeTaken = (double)(end-start) * 1000/ CLOCKS_PER_SEC;
+    cout<<"Linear Search Index: "<<ls<<" Time: "<<timeTaken<<" ms"<<endl;
+
+    // Non-Recursive Binary Search Timing
+    start = clock();
+    int bs = binarySearch(arr, n, target);
+    end= clock();
+    timeTaken = (double) (end-start)*1000/CLOCKS_PER_SEC;
+    cout<<"Non-Recursive Binary Search Index: "<<bs<<" Time: "<<timeTaken<<" ms"<<endl;
+    
+    // Recursive Binary Search Timing
+    start = clock();
+    int rbs = recursiveBinarySearch(arr, target, 0, n-1);
+    end = clock();
+    timeTaken = (double) (end-start)*1000/ CLOCKS_PER_SEC;
+    cout<<"Recursive Binary Search Index: "<<rbs<<" Time: "<<timeTaken<<" ms"<<endl;
+
+}
+
+//    int n;
+//     cout<<"Enter number of elements: ";
+//    cin>>n;
+//    cout<<"Enter elements: ";
+//     int arr[n];
+//    for(int i=0; i<n; i++){
+//         cin>>arr[i];
+//     }
+     

@@ -1,0 +1,68 @@
+#include<iostream>
+#include<algorithm>
+using namespace std;
+
+struct Job {
+    // Each job has an id, deadline and profit.
+    char id;
+    int deadline;
+    int profit;
+};
+
+bool compare(Job a, Job b) {
+    // Job with higher profit gets priority.
+    return a.profit > b.profit;
+}
+
+int main() {
+    int n;
+    cout<<"Enter number of jobs: ";
+    cin>>n;
+
+    Job arr[100];
+    int maxDeadline = 0;
+
+    // Input jobs and find the maximum deadline for slot size.
+    for(int i=0; i<n; i++) {
+        cout<<"Enter job id, deadline and profit "<<i+1<<" : ";
+        cin>>arr[i].id>>arr[i].deadline>>arr[i].profit;
+
+        if(arr[i].deadline > maxDeadline) {
+            maxDeadline = arr[i].deadline;
+        }
+    }
+
+    // Sort jobs by profit in descending order.
+    sort(arr, arr+n, compare);
+
+    char slot[100];
+    // '-' means the time slot is empty.
+    for(int i=0; i<maxDeadline; i++) {
+        slot[i] = '-';
+    }
+
+    int totalProfit = 0;
+
+    for(int i=0; i<n; i++) {
+        // Place job in latest free slot before its deadline.
+        for(int j=arr[i].deadline-1; j>=0; j--) {
+            if(slot[j] == '-') {
+                slot[j] = arr[i].id;
+                totalProfit += arr[i].profit;
+                break;
+            }
+        }
+    }
+
+    cout<<endl<<"Selected Jobs: ";
+    for(int i=0; i<maxDeadline; i++) {
+        if(slot[i] != '-') {
+            cout<<slot[i]<<" ";
+        }
+    }
+
+    cout<<endl<<"Maximum Profit: "<<totalProfit<<endl;
+    cout<<"Time Complexity: O(n log n + n*d)"<<endl;
+
+    return 0;
+}

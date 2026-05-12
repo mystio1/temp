@@ -1,0 +1,69 @@
+#include <iostream>
+using namespace std;
+
+#define N 4
+
+char board[N][N];
+
+// Arrays for branch and bound: track occupied columns and diagonals.
+int column[N];
+int diag1[2*N];
+int diag2[2*N];
+
+void printBoard() {
+    cout<<endl<<"Solution: "<<endl;
+    for(int i=0; i<N; i++){
+        for(int j=0; j<N; j++){
+            cout<<board[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+
+void solve(int row){
+    // Base case
+    if(row == N){
+        printBoard();
+        return;
+    }
+
+    // Try all columns
+    for(int col=0; col<N; col++){
+        // Safe position means no queen in same column or diagonals.
+        if(column[col] == 0 && diag1[row+col] == 0 && diag2[row-col-1+N] == 0){
+            // Place queen
+            board[row][col]='Q';
+            column[col]=1;
+            diag1[row+col]= 1;
+            diag2[row-col-1+N]=1;
+
+            // Recursive call
+            solve(row+1);
+
+            // Backtrack (undo)
+            board[row][col]='.';
+            column[col]=0;
+            diag1[row+col]= 0;
+            diag2[row-col-1+N]= 0;
+        } 
+    }
+}
+
+int main(){
+    // Initialize Board
+    for(int i=0; i<N; i++){
+        for(int j=0; j<N; j++){
+            board[i][j]='.';
+        }
+    }
+
+    // Initialize arrays
+    for(int i=0; i<N; i++) column[i]=0;
+    for(int i=0; i<2*N; i++) {
+        diag1[i]=0;
+        diag2[i]=0;
+    }
+
+    solve(0);
+    return 0;
+}

@@ -1,0 +1,53 @@
+#include<iostream>
+using namespace std;
+
+void swap(int &a, int &b){
+    int temp = a;
+    a=b;
+    b= temp;
+}
+
+int partition(int arr[], int low, int high){
+    int pivot = arr[high];
+    int i = low-1;
+
+    // Move elements smaller than pivot to the left side.
+    for(int j=low; j<high; j++){
+        if(arr[j]<=pivot){
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+
+    swap(arr[i+1], arr[high]);
+    return i+1;
+}
+
+int randomPartition(int arr[], int low, int high){
+    // Random pivot helps avoid worst case for already ordered input.
+    int randomIdx = low + rand() % (high-low+1);
+    swap(arr[randomIdx], arr[high]); // move random pivot to end
+    return partition(arr, low, high);
+}
+
+void quickSort(int arr[], int low, int high){
+    if(low<high) {
+        int pi = randomPartition(arr, low, high);
+        quickSort(arr, low, pi-1);
+        quickSort(arr, pi+1, high);
+    }
+}
+
+int main() {
+    int arr[] = {5,3,8,4,2};
+    int n=5;
+
+    quickSort(arr,0, n-1);
+    cout << "Sorted array: ";
+
+    for(int i = 0; i < n; i++){
+        cout << arr[i] << " ";
+    }
+    
+    return 0;
+}

@@ -1,0 +1,60 @@
+#include<iostream>
+using namespace std;
+
+#define CHAR_SIZE 256
+
+void badCharTable(char pat[], int m, int badChar[]) {
+    // Initialize all characters as not present.
+    for(int i=0; i<CHAR_SIZE; i++) {
+        badChar[i] = -1;
+    }
+
+    // Store last index of each character in pattern.
+    for(int i=0; i<m; i++) {
+        badChar[(int)pat[i]] = i;
+    }
+}
+
+void boyerMooreSearch(char txt[], char pat[], int n, int m) {
+    int badChar[CHAR_SIZE];
+    badCharTable(pat, m, badChar);
+
+    int shift = 0;
+
+    while(shift <= n-m) {
+        int j = m-1;
+
+        // Match pattern from right to left.
+        while(j>=0 && pat[j] == txt[shift+j]) {
+            j--;
+        }
+
+        if(j < 0) {
+            cout<<"Pattern Found at Index "<<shift<<endl;
+
+            if(shift + m < n) {
+                shift += m - badChar[(int)txt[shift+m]];
+            } else {
+                shift += 1;
+            }
+        } else {
+            // Shift pattern using bad character rule.
+            int move = j - badChar[(int)txt[shift+j]];
+            if(move > 1) shift += move;
+            else shift += 1;
+        }
+    }
+}
+
+int main() {
+    char txt[] = {'A','B','A','B','D','A','B','A','C','D','A','B','A','B','C','A','B','A','B'};
+    char pat[] = {'A','B','A','B','C','A','B','A','B'};
+
+    int n = sizeof(txt)/sizeof(txt[0]);
+    int m = sizeof(pat)/sizeof(pat[0]);
+
+    boyerMooreSearch(txt, pat, n, m);
+    cout<<"Time Complexity: O(n*m) worst case"<<endl;
+
+    return 0;
+}

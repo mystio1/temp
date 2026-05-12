@@ -1,0 +1,58 @@
+#include<iostream>
+using namespace std;
+
+struct Item {
+    int value;
+    int weight;
+    float ratio;
+};
+
+int main() {
+    int n;
+    cout<<"Enter Number of items:"; 
+    cin>>n;
+
+    Item arr[100];
+
+    for(int i=0; i<n; i++){
+        cout<<"Enter the value and weight for item "<<i+1<<" : ";
+        cin>>arr[i].value>>arr[i].weight;
+        
+        // Value per unit weight decides greedy priority.
+        arr[i].ratio = (float)arr[i].value/arr[i].weight;
+    }
+
+    int c;
+    cout<<"Enter Capacity of Knapsack: ";
+    cin>>c;
+
+    for(int i=0; i<n-1; i++){
+        for(int j=0; j<n-i-1; j++){
+            // Sort items in decreasing ratio order.
+            if(arr[j].ratio < arr[j+1].ratio){
+                Item temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+
+    float totalVal = 0.0;
+    int currWeight = 0;
+
+    for(int i=0; i<n; i++){
+        if(currWeight + arr[i].weight <= c){
+            // Taking full item
+            currWeight += arr[i].weight;
+            totalVal += arr[i].value;
+        } else {
+            int rem = c- currWeight;
+            // Take only the fraction that fits in remaining capacity.
+            totalVal += arr[i].value *((float)rem/arr[i].weight); 
+            break;  
+        }
+    }
+
+    cout<<endl<<"Maximum Value in Knapsack: "<<totalVal<<endl;
+    return 0;
+}

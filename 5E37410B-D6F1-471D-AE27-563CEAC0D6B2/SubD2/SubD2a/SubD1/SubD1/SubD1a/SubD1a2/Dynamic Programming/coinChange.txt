@@ -1,0 +1,53 @@
+#include<iostream>
+using namespace std;
+
+int main(){
+    int n;
+    cout<<"Enter the number of different coins: ";
+    cin>>n;
+
+    int arr[n];
+    cout<<endl<<"Enter the values of the coins: ";
+
+    for(int i=0; i<n; i++){
+        cin>>arr[i];
+    }
+
+    int amount;
+    cout<<"Enter the amount: ";
+    cin>>amount;
+
+    int dp[100000];
+    // dp[i] = minimum coins needed to make amount i
+
+    // Initialize DP array
+    for(int i=0; i<=amount; i++){
+        dp[i] = 100000;
+        // set to large value acts like infinity
+    }
+
+    dp[0] = 0;
+    // base case: 0 amount needs 0 coins
+
+    // Build DP table
+    for(int i=1; i<=amount; i++){
+        for(int j=0; j<n; j++){
+            if(arr[j] <=i){
+                // If coin can be used
+                int subProblem = dp[i-arr[j]];
+                // previous state (i-coin)
+                dp[i] = min(dp[i], 1+subProblem);
+            }
+        }
+    }
+
+    // Check result
+    if(dp[amount] == 100000) {
+        cout<<endl<<"Not possible to form the amount"<<endl;
+    } else {
+        cout<<endl<<"Minimum Coins required "<<dp[amount]<<endl;
+    }
+
+    return 0;
+    
+}

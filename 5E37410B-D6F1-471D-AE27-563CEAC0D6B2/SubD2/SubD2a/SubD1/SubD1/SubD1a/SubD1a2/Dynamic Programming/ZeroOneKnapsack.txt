@@ -1,0 +1,43 @@
+#include<iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout<<"Enter number of items: ";
+    cin>>n;
+
+    int value[100], weight[100];
+
+    for(int i=1; i<=n; i++) {
+        cout<<"Enter value and weight of item "<<i<<" : ";
+        cin>>value[i]>>weight[i];
+    }
+
+    int capacity;
+    cout<<"Enter capacity of knapsack: ";
+    cin>>capacity;
+
+    int dp[100][100];
+
+    // dp[i][w] = maximum value using first i items with capacity w.
+    for(int i=0; i<=n; i++) {
+        for(int w=0; w<=capacity; w++) {
+            if(i==0 || w==0) {
+                dp[i][w] = 0;
+            } else if(weight[i] <= w) {
+                // Choose max of taking or not taking current item.
+                int take = value[i] + dp[i-1][w-weight[i]];
+                int notTake = dp[i-1][w];
+                dp[i][w] = max(take, notTake);
+            } else {
+                // Item cannot fit, so skip it.
+                dp[i][w] = dp[i-1][w];
+            }
+        }
+    }
+
+    cout<<endl<<"Maximum Value: "<<dp[n][capacity]<<endl;
+    cout<<"Time Complexity: O(n*capacity)"<<endl;
+
+    return 0;
+}

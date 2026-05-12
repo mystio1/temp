@@ -1,0 +1,96 @@
+#include<iostream>
+#include<ctime>
+#include <cmath>
+using namespace std;
+
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid -left +1;
+    int n2 = right-mid;
+
+    int L[n1], R[n2]; // temporary arrays 
+
+    // copy elements into left subarray 
+    for(int i=0; i<n1; i++) {
+        L[i] = arr[left+i];
+    }
+
+    // copy elements into right subarray
+    for(int j=0; j<n2; j++){
+        R[j] = arr[mid + 1+j];
+    }
+
+    int i=0; // index of left subarray
+    int j=0; // index of right array
+    int k = left; // index of merged array
+
+    // merge the two subarrays in sorted order
+    while(i<n1 && j<n2){
+        if(L[i] < R[j]) { // compare elements
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    // copy remaining elements of left subarray (if any)
+    while(i<n1){
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+
+    // copy remaining elements of right subarray (if any)
+    while(j<n2){
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
+// Merge sort using divide and conquere 
+void mergeSort(int arr[], int left, int right){
+    if(left<right) {
+        int mid = left + (right-left)/2;
+
+        mergeSort(arr,left,mid);
+        mergeSort(arr, mid+1, right);
+        merge(arr,left, mid, right);
+    }
+}
+
+int main() {
+    int n;
+    cout<<"Enter number of elements: ";
+    cin>>n;
+
+    int arr[n];
+
+    // Take array elements from user.
+    cout<<"Enter "<<n<<" elements: ";
+    for(int i=0; i<n; i++){
+        cin>>arr[i];
+    }
+
+    clock_t start, end;
+    double timeTaken;
+
+    start = clock();
+    mergeSort(arr, 0, n-1);
+    end = clock();
+
+    timeTaken = (double)(end - start) * 100000000000 / CLOCKS_PER_SEC;
+
+    cout<<"Sorted array: ";
+    for(int i=0; i<n; i++){
+        cout<<arr[i]<<" ";
+    }
+    cout<<endl;
+
+    // display time taken for sorting
+    cout<<"Time taken to sort "<<n<<" elements using Merge Sort: "<<timeTaken <<" ns"<<endl;
+
+    return 0;  
+}

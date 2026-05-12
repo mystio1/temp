@@ -1,0 +1,58 @@
+// Karatsuba Algorithm
+
+#include<iostream>
+#include<ctime>
+#include <cmath>
+using namespace std;
+
+long long karatsubaAlgo(long long A, long long B){
+    // 1. Base Case: If numbers are single digits, just multiply
+    if (A<10 || B<10) {
+        return (long long)A * B;
+    }
+
+    string s1 = to_string(A);
+    string s2 = to_string(B);
+    int n = max(s1.length(), s2.length());
+    int m = n/2;
+
+    long long powerOf10 = round(pow(10,m));
+
+    // Split each number into high and low parts.
+    int a1 = A/powerOf10;
+    int a2 = A % powerOf10;
+
+    int b1= B / powerOf10;
+    int b2 = B % powerOf10;
+
+    long long p1 = karatsubaAlgo(a1,b1);
+    long long p2 = karatsubaAlgo(a2,b2);
+    long long p3 = karatsubaAlgo((a1+a2), (b1+b2));
+    
+    // Combine using Karatsuba formula: high + middle + low.
+    long long result = (p1*powerOf10*powerOf10) + (p3-p1-p2)*powerOf10 + p2;
+
+    return result;
+}
+
+int main(){
+    long long A= 12345678;
+    long long B= 56789101;
+
+    clock_t start, end;
+    double timeTaken;
+
+    cout<<"Normal Approach"<<endl;
+    start = clock();
+    long long result1 = A*B;
+    end = clock();
+    timeTaken = (double) (end-start)*1000/CLOCKS_PER_SEC;
+    cout<<"Result "<<result1<<" Time: "<<timeTaken<<" ms"<<endl; 
+
+    cout<<"Karatsuba Algorithm"<<endl;
+    start = clock();
+    long long result2 = karatsubaAlgo(A,B);
+    end = clock();
+    timeTaken = double (end-start)*1000/CLOCKS_PER_SEC;
+    cout<<"Result "<<result2<<" Time: "<<timeTaken<<" ms"<<endl;
+}

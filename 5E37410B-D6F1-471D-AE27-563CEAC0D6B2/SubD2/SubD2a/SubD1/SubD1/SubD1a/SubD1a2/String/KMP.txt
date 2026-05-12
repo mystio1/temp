@@ -1,0 +1,64 @@
+#include<iostream>
+using namespace std;
+
+void computeLPS(char pat[], int m, int lps[]) {
+    int i = 0;
+    lps[0] = 0;
+
+    // lps[j] stores longest prefix which is also suffix till j.
+    int j=1;
+    while(j<m){
+        if(pat[i] == pat[j]){
+            i++;
+            lps[j] = i;
+            j++;
+        } else {
+            if(i != 0){
+                // Reuse previous prefix information instead of starting over.
+                i = lps[i-1];
+            } else {
+                lps[j] = 0;
+                j++;
+            }
+        }
+    }
+}
+
+// KMP  Search
+void KMP(char txt[], char pat[], int n, int m){
+    int lps[m];
+    computeLPS(pat, m, lps);
+
+    int i=0;
+    int j=0;
+
+    while(i<n) {
+        // i scans text, j scans pattern.
+        if(pat[j] == txt[i]) {
+            i++;
+            j++;
+        }
+
+        if(j==m) {
+            cout<<"Pattern Found at Index "<<i-j<<endl;
+            // Continue searching for next match using LPS table.
+            j= lps[j-1];
+        } else if (i<n && pat[j] != txt[i]) {
+            if(j!=0) {
+                j = lps[j-1];
+            } 
+            else i++;
+        }
+    }
+}
+
+int main(){
+    char txt[] = {'A','B','A','B','D','A','B','A','C','D','A','B','A','B','C','A','B','A','B'};
+    char pat[] = {'A','B','A','B','C','A','B','A','B'};
+
+    int n = sizeof(txt)/sizeof(txt[0]);
+    int m = sizeof(pat)/sizeof(pat[0]);
+
+    KMP(txt, pat, n, m);
+    return 0;
+}
